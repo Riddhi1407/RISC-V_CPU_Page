@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>32-Bit RISC-V CPU</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height:1.6;
+      max-width:900px;
+      margin:0 auto;
+      padding:20px;
+      color:#24292e;
+    }
+    h1, h2, h3 {
+      border-bottom:1px solid #eaecef;
+      padding-bottom:0.3em;
+      margin-top:1.5em;
+    }
+    h1 {
+      margin-top:0.5em;
+    }
+    img {
+      max-width:100%;
+      height:auto;
+      display:block;
+      margin:20px 0;
+      border:1px solid#e1e4e8;
+      border-radius:6px;
+    }
+    table {
+      border-collapse:collapse;
+      width:100%;
+      margin:15px 0;
+    }
+    th, td {
+      border:1px solid#dfe2e5;
+      padding:8px 12px;
+      text-align:left;
+    }
+    th {
+      background-color:#f6f8fa;
+      width:30%;
+    }
+    ul {
+      padding-left:20px;
+    }
+    li {
+      margin-bottom:9px;
+    }
+    a {
+      color:#0366d6;
+      text-decoration:none;
+    }
+    a:hover {
+      text-decoration:underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>32-Bit RISC-V CPU</h1>
+  </header>
+
+  <main>
+    <img src="Images/gds_render.png" alt="32-Bit RISC-V CPU Layout" width="14404" height="7370">
+
+    <p>
+      The 32-Bit RISC-V CPU is a RISC-V based 32-bit, 5 stage pipelined cpu core design. The cpu core works on the standard RV32I Instruction Set Architecture (ISA). The cpu core has a 32-bit parallel address and data bus thus it can transfer 32 bits simultaneously between its modules. It can perform logical and arithmetical operations on 32-bit words in a single clock cycle. It can read/write data at the speed of 8 bits/clock cycle or a complete 32-bit word in 4 clock cycles through its gpio pins. It has UART communication protocol for bootloading and also for normal data transfer. The core is further connected to external peripherals to communicate with the outside world.
+    </p>
+
+    <h2>Specifications</h2>
+    <table>
+      <tbody>
+        <tr>
+          <th>Bus Size</th>
+          <td>32-Bit</td>
+        </tr>
+        <tr>
+          <th>Operating Frequency</th>
+          <td>9 MHz</td>
+        </tr>
+        <tr>
+          <th>Operating Voltage</th>
+          <td>3.3V</td>
+        </tr>
+        <tr>
+          <th>Dimensions</th>
+          <td>9,47,200 um² (1480 × 640 um)</td>
+        </tr>
+        <tr>
+          <th>Tiles Utility</th>
+          <td>16 Tiles (4 × 4 Tiles)</td>
+        </tr>
+        <tr>
+          <th>ROM</th>
+          <td>32 Bytes (32-Bit × 8 Registers)</td>
+        </tr>
+        <tr>
+          <th>RAM</th>
+          <td>32 Bytes (32-Bit × 8 Registers)</td>
+        </tr>
+        <tr>
+          <th>Cache</th>
+          <td>64 Bytes (32-Bit × 16 Registers)</td>
+        </tr>
+        <tr>
+          <th>Communication Protocols</th>
+          <td>UART, GPIO</td>
+        </tr>
+        <tr>
+          <th>GPIOs</th>
+          <td>RX, TX, 8 Inputs, 8 Outputs</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>What is RISC-V?</h2>
+    <p>
+      The RISC-V or Reduced Instruction Set Computing is an Instruction Set Architecture (ISA) used to design cpu for efficiency and flexibility. An Instruction Set Architecture or ISA defines how software communicates with hardware of the computer. It has base instruction sets as 32-bit, 64-bit and 128-bit and extensions such as multiply and divide, vector, etc. It is completely open source and can be used, modified or implemented by anyone.
+    </p>
+
+    <h2>Build Log</h2>
+    <p>
+      Started by reading the Siliwiz tutorials on how to design a chip on Tiny Tapeout website. This gave an overall idea about chip design, tools to build and test it and resources. But, even after reading the tutorials on Tiny Tapeout, I still didn't know where to start or didn't even have any idea about what to build. I searched online, looked at other people's chip designs to get an idea of what people generally build. After a thorough research, I came down to two options at the end, a Complete CPU or a Multiply and Accumulate Unit (MAC). After giving it a thorough thought, I decided to build a CPU. Even after deciding to go with the CPU pathway, I didn't have any idea about what CPU I was going to build. The architecture and specifications of the CPU were still unclear to me and without finding out these things I could not start designing it. I started searching online about CPUs, until now I did not even know that CPUs are built according to specific architectures and not randomly. During this online searching phase I got introduced to many different chip architectures of which the RISC-V ISA was one. As soon as I got into details of the RISC-V architecture, I knew that I had to build something around this only.
+    </p>
+    <p>
+      I searched for resources to learn about RISC-V and verilog. Among all resources I came across a very good youtube channel that explained and showed the build of both the RISC-V single cycle core and RISC-V pipelined core from start to finish. Only one thing about the channel is that the content is in hindi/urdu + english. (Links for both the playlists are provided below in resources) I went through the single cycle core and understood the concepts, watched the build and later tried it on my own. The channel has explained the build parts wise like ALU, Register file, etc. So it is easy to understand and modify it accordingly as the overall structure is modular. I completed the single cycle RISC-V core by following the tutorials, I tested it locally and got waveforms successfully in gtkwave.
+    </p>
+    <p>
+      I had built a RISC-V CPU by now but I wanted to take a step forward and do the 5 stage pipelined RISC-V CPU. Luckily, I didn't have to search for another resource on how to build a pipelined version of the same cpu. Because, the channel I referred to for single cycle RISC-V core also had a separate playlist on the 5 stage pipelined version built by modifying the earlier single cycle core. (Link for the pipelined RISC-V core playlist is also provided in the description) This saved me a lot of hassle in figuring out where to look for each and every other thing as everything was here at one place. I followed the similar process for pipelined core as for the single cycle. But this time I did not have to build everything from scratch as the basic building blocks were already there.
+    </p>
+    <p>
+      After the 5 stage pipelined RISC-V CPU core was ready it was time to decide the input, output ports and communication protocols. This task was made simple and complex at the same time by the input-output pins limit on the chip. It had 8 input pins, 8 output pins and 8 bidirectional it's. I alloted the 8 input pins to 8 bit input to the core and the 8 output pins as the 8 bit output port and both of the input and output bytes were connected internally to the input and output Shift-Latches. I assigned the 0 and 1 pins of the 0-7 io pins to RX and TX respectively. These pins were connected to the uart controller internally.
+    </p>
+
+    <h2>How it Works</h2>
+    <p>
+      The Instructions to be executed are sent through uart in boot mode. In boot mode uart can stall the cpu and send a signal to the instruction memory to write the incoming instructions directly to the instruction memory while the cpu is turned off. During normal operations the instruction memory receives instructions from data memory and the program counter gets incremented. In normal RISC-V ISA the instruction memory is read only, but in this case it is read-write one. The uart receives bit by bit data and the uart controller assembles into a Byte. These bytes are assembled into a 32-bit word by the FIFO and Shift-Latch having two 32-bit registers so that once a register is full the bytes can be loaded to another without wasting time waiting for the register to get empty to load the next byte. After the word Is assembly is complete and the new 32-bit word is available, it is either sent to the instruction memory if booting up or to the data memory if operating normally.
+    </p>
+    <p>
+      Once the instructions are loaded in the Instruction Memory, then it is transferred to the Control Unit, Register file and Immediate Extender. The Program Counter is incremented. The Control Unit generates appropriate control signals from the received opcode. The Register File forwards the data/address to the ALU.
+    </p>
+    <p>
+      The ALU receives both of its inputs from the Register File or one from Register File and another from Immediate Extender or Input Pins. The ALU receives control signals from ALU Control Unit and it either generates an address or performs arithmetical operation. After the operation is completed ALU sends the output to Data Memory and directly at the Output Mux.
+    </p>
+    <p>
+      The Output Mux has 3 inputs ALU Result, Data Memory output and the incremented Program Counter (PC + 4). It selects one of them as per the control signals received from the Control Unit. The output of Output Mux can also be transferred to the Register File as input for the next cycle.
+    </p>
+    <p>
+      The output can be seen bit-by-bit at the TX pin using FIFO and Shift-Latch or byte-by-byte at Output Pins via the Output Shift-Latch.
+    </p>
+
+    <h2>Instruction Set</h2>
+    <p><em> </em></p>
+
+    <h2>Testing</h2>
+    <p>To test the RISC-V CPU, there are 5 pathways:</p>
+    <ul>
+      <li><strong>Running Test Locally:</strong> Running the test locally in your computer/vs code terminal by following the test/Readme.</li>
+      <li><strong>GitHub Action:</strong> Workflow runs by github action on github repository, you don't have to do anything if your <code>/src</code> and <code>/test</code> folders are already uploaded in the repository. The repository should be built using the <code>ttgf-verilog-template</code>.</li>
+      <li><strong>Gate Level Net List &amp; GDS:</strong> Visually inspecting the gate level net list and the gds file using Tiny Tapeout GDS Viewer, RapidRTL or Yosys.</li>
+      <li><strong>Online FPGA:</strong> <em> </em></li>
+      <li><strong>FPGA Board:</strong> <em> </em></li>
+    </ul>
+
+    <h3>Test</h3>
+    <p>The test I designed for this design is an addition of two numbers.</p>
+    <img src="Images/Test Result.png" alt="Test Results" width="2068" height="430">
+    <img src="Images/Waveforms.png" alt="Waveforms" width="2880" height="1800">
+    <img src="Images/FPGA Simulation.gif" alt="FPGA Simulation" width="1080" height="1040">
+
+    <h2>Resources</h2>
+    <ul>
+      <li><a href="https://youtube.com/playlist?list=PL5AmAh9QoSK7Fwk9vOJu-3VqBng_HjGFc&si=3tHileIK4m8BVVYG" target="_blank" rel="noopener noreferrer">RISC-V Single Cycle Core Playlist</a></li>
+      <li><a href="https://youtube.com/playlist?list=PL5AmAh9QoSK4fNTAQf2g-1s6FvQ8edoWd&si=aFugnZno7nhHi8wy" target="_blank" rel="noopener noreferrer">5-Stage Pipelined RISC-V Core Playlist</a></li>
+      <li><a href="https://youtube.com/playlist?list=PLqPfWwayuBvPNEejEgA82Xq_n4gk8f0Kk&si=dm36aNn4UU6BhlCl" target="_blank" rel="noopener noreferrer">UART Reference Playlist</a></li>
+      <li><a href="https://github.com/TinyTapeout/ttgf-verilog-template" target="_blank" rel="noopener noreferrer">TinyTapeout Verilog Template (GitHub)</a></li>
+      <li><a href="https://tinytapeout.com/siliwiz/introduction/" target="_blank" rel="noopener noreferrer">TinyTapeout Siliwiz</a></li>
+      <li><a href="https://tinytapeout.com/making_asics/" target="_blank" rel="noopener noreferrer">TinyTapeout Making ASICs</a></li>
+      <li><a href="https://tinytapeout.com/hdl/" target="_blank" rel="noopener noreferrer">TinyTapeout HDL Documentation</a></li>
+      <li><a href="https://8bitworkshop.com" target="_blank" rel="noopener noreferrer">8bitworkshop</a></li>
+      <li><a href="https://riscv.org/" target="_blank" rel="noopener noreferrer">RISC-V Official Website</a></li>
+    </ul>
+  </main>
+
+</body>
+</html>
